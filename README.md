@@ -20,7 +20,8 @@
 ### 1. Получение исходного кода
 ```bash
 git clone https://github.com/ваш-логин/vk-bot-education.git
-cd vk-bot-education```
+cd vk-bot-education
+```
 
 ## Где брать Docker образы
 
@@ -53,11 +54,13 @@ cd vk-bot-education```
 
 1. Скопируйте шаблон
 ```bash
-cp .env.example .env```
+cp .env.example .env
+```
 
 2. Откройте файл в редакторе
 ```bash
-nano .env  # или используйте notepad .env в Windows```
+nano .env  # или используйте notepad .env в Windows
+```
 
 3. ЗАПОЛНИТЕ ВСЕ ПУСТЫЕ ЗНАЧЕНИЯ как показано ниже:
 ```bash
@@ -78,7 +81,8 @@ CONFIRMATION_TOKEN=83849mj  # ВАШ РЕАЛЬНЫЙ ТОКЕН
 
  === Yandex Cloud ===
 YANDEX_FOLDER_ID=dj7838hfre  # ВАШ РЕАЛЬНЫЙ FOLDER_ID
-YANDEX_AUTH=vm4894jfjv  # ВАШ РЕАЛЬНЫЙ IAM-ТОКЕН```
+YANDEX_AUTH=vm4894jfjv  # ВАШ РЕАЛЬНЫЙ IAM-ТОКЕН
+```
 
 ## 4. Инструкция по запуску 
 
@@ -92,7 +96,8 @@ docker --version  # Должна быть версия 20+
 docker-compose --version  # Должна быть версия 2+
 
 
-ls -la  # Должны быть: docker-compose.yml, python_app_dz/, mysql_dz_zaila/, .env```
+ls -la  # Должны быть: docker-compose.yml, python_app_dz/, mysql_dz_zaila/, .env
+```
 
 2)Сборка и запуск
 ```bash 
@@ -101,23 +106,29 @@ docker-compose up --build -d
 
 # Что делает эта команда:
 # --build → пересобирает образы если изменились файлы
-# -d     → запуск в фоновом режиме (detached)```
+# -d     → запуск в фоновом режиме (detached)
+```
 3)Проверка работы
-```bash
+
 # 1. Проверьте статус контейнеров
+```bash
 docker-compose ps
 # ДОЛЖНО БЫТЬ:
 # Название              Статус    Порты
 # app_container_dz      Up        0.0.0.0:5000->5000/tcp
 # mysql_container_dz    Up        0.0.0.0:3306->3306/tcp
-
+```
 # 2. Проверьте логи (первые 20 строк)
+```bash
 docker-compose logs --tail=20 app
 # Успешный запуск: "Running on http://0.0.0.0:5000"
-
+```
 # 3. Проверьте подключение к БД
+```bash
 curl http://localhost:5000/test-db
-# Ответ: {ok}```
+
+# Ответ: {ok}
+```
 
 ## 5. Настройка VK CallBack API
 
@@ -154,7 +165,8 @@ Content-Type: application/json
             "text": "Какие сроки выполнения проекта?"
         }
     }
-}```
+}
+```
 
 ## 7. Администрирование и устранение неполадок
 
