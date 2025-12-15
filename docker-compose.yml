@@ -1,0 +1,52 @@
+version: '3' # Версия спецификации Docker Compose
+
+services: # Определение служб Docker
+
+  mysql: # Контейнер mysql
+    image: mysql_dz_zaika              # Использование нашего образа
+    container_name: mysql_container_dz # Назначение имени контейнера
+    environment:                         # Передача переменных среды
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}  # Root password для MySQL
+      MYSQL_DATABASE: ${MYSQL_DATABASE}            # Название создаваемой базы данных
+      MYSQL_USER: ${MYSQL_USER}                    # Пользователь MySQL
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}            # Пароль пользователя MySQL
+      LANG: C.UTF_8
+    volumes:                    # Подключение постоянного хранилища данных
+      - db_data:/var/lib/mysql  # Сохранение данных MySQL в локальном volume
+    ports:                      # Перенаправление порта
+      - "3306:3306"             # Открытый доступ к MySQL на хост-машине
+    networks:                   # Присоедениение к внутренней сети Docker
+      - app-network             # Внутрення сеть позволяющая взаимодействие между сервисами
+      
+      
+  backend: # Контейнер mysql
+    image: python_app_dz              # Использование нашего образа
+    container_name: app_container_dz # Назначение имени контейнера
+    depends_on:
+      - mysql
+    environment:                         # Передача переменных среды
+      DB_HOST: mysql
+      MYSQL_DATABASE: ${MYSQL_DATABASE}            # Название создаваемой базы данных
+      MYSQL_USER: ${MYSQL_USER}                  # Пользователь MySQL user1
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}          # Пароль для пользователя user1
+      GROUP_ID: ${GROUP_ID}
+      ACCESS_TOKEN: ${ACCESS_TOKEN}
+      VERSION: ${VERSION}
+      SECRET_KEY: ${SECRET_KEY}
+      CONFIRMATION_TOKEN: ${CONFIRMATION_TOKEN}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID}
+      YANDEX_AUTH: ${YANDEX_AUTH}
+    ports:                      # Перенаправление порта
+      - "5000:5000"             # Открытый доступ к MySQL на хост-машине
+    volumes: 
+      - app_data:/app
+    networks:                   # Присоедениение к внутренней сети Docker
+      - app-network             # Внутрення сеть позволяющая взаимодействие между сервисами
+      
+volumes:                       # Объявляем используемые объемы хранения
+  db_data:                     # Объем для сохранения данных MySQL
+  app_data:
+ 
+networks:                      # Описание внутренних сетей
+  app-network:                 # Создание сети типа Bridge для коммуникации сервисов
+    driver: bridge             # Тип драйвера сети
